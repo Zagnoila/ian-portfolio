@@ -14,13 +14,22 @@
 header.wrap {border-bottom: 1px solid var(--border); padding-block: 22px}
 main {font-size: 17px; line-height: 1.68}
 main .wrap {max-width: 1180px}
-main p, main th, main td {text-wrap: pretty}
+main p, main li, main th, main td {text-wrap: pretty}
 main p {margin-bottom: 1em}
 main a {text-decoration-thickness: 1px; text-decoration-color: color-mix(in srgb, currentColor 62%, transparent); text-underline-offset: .23em}
 main a:hover {text-decoration-color: currentColor}
 h2 {font-size: clamp(36px, 3.65vw, 54px); line-height: 1.13; letter-spacing: -.032em; text-wrap: balance; margin: 0 0 30px}
 h3 {font-size: 21px; letter-spacing: -.026em; margin-block: 0 13px}
-p + h3 {margin-top: 32px}
+.points {list-style:none; margin:0; padding:0; color:var(--muted)}
+.points li {position:relative; padding-inline-start:1.38em}
+.points li::before {
+  content:"*"; content:"*" / "";
+  position:absolute; inset-inline-start:0; top:.22em;
+  color:var(--green); font:600 1.32em/1.2 Georgia,serif
+}
+.points li + li {margin-top:.78em}
+.points + h3 {margin-top:32px}
+.points strong {color:var(--text); font-weight:600}
 .paper {
   --green: #315d44;
   --muted: #3e5146;
@@ -84,7 +93,7 @@ main h1 {animation:none; font-size:clamp(52px,6.94vw,92px); letter-spacing:-.045
 .models figure {width:100%; margin-bottom:24px}
 .models h3 {font:400 clamp(24px,2.3vw,32px)/1.2 'Playfair Display',Georgia,serif}
 .models article > a {margin-top:auto}
-.models p {margin-bottom:22px}
+.models .points {margin-bottom:22px}
 .checks {align-items:center; grid-template-columns:1.05fr 1fr; gap:5%; margin:var(--section) 0 48px; padding-top:var(--section); border-top:1px solid var(--border)}
 .checks h2 {font-size:clamp(32px,3vw,42px)}
 .details, .strip {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(16px,2vw,32px)}
@@ -92,7 +101,6 @@ main h1 {animation:none; font-size:clamp(52px,6.94vw,92px); letter-spacing:-.045
 .details figcaption {font-size:15px; margin-top:16px}
 .details strong {color:var(--text)}
 .approach {padding-bottom:var(--section)}
-.two p {margin-bottom:0}
 .schedule {margin:42px 0 0; background:#202f27; padding:clamp(20px,3.5vw,48px)}
 .chart-title {display:flex;align-items:baseline;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:22px}
 .chart-title span {font-size:14px;color:var(--muted)}
@@ -128,11 +136,10 @@ tfoot th,tfoot td {font-weight:600; font-size:17px; border:none}
 .total strong {font:400 32px/1.25 'Playfair Display',Georgia,serif; font-variant-numeric:lining-nums}
 .analysis {margin-top:var(--section); padding-top:var(--section); align-items:baseline}
 .trial {display:grid; grid-template-columns:.62fr 1fr 1fr; gap:4%; margin-top:44px; padding-top:44px}
-.trial p {margin:0}
 .trial h3 {font:italic 32px/1.18 var(--italic); color:var(--green)}
 .ending {grid-template-columns: .86fr 1.14fr}
 .ending h2 {color:var(--green); font-size:clamp(44px,4.7vw,68px); line-height:1.12; margin:0}
-.ending a {display:inline-block; margin-top:12px}
+.ending a {display:inline-block; margin-top:28px}
 footer {border-top:1px solid var(--border)}
 dialog {border:1px solid var(--border);width:min(1100px,96vw);max-width:96vw;max-height:96dvh;padding:0;color:var(--text);background:var(--background);border-radius:5px}
 dialog::backdrop {background:#080e0de8}
@@ -199,6 +206,7 @@ html:has(dialog[open]) {overflow:hidden}
   .cover em {font-size:.64em}
   .deck {font-size:16px; margin:20px 0}
   .quick {font-size:13px; gap:14px 19px}
+  .points li {padding-inline-start:1.17em}
   .quick span {margin-left:0}
   .album {padding-bottom:14%}
   .cover-shot figcaption {font-size:15px; margin-top:8px}
@@ -206,7 +214,7 @@ html:has(dialog[open]) {overflow:hidden}
   h3 {font-size:20px}
   .section-title {gap:8px; margin-bottom:22px}
   .two,.models,.trial {grid-template-columns:1fr; gap:26px}
-  .two,.trial {gap:16px}
+  .two,.trial {gap:.78em}
   .models {gap:42px}
   .models figcaption {min-height:0}
   .models figure {margin-bottom:18px}
