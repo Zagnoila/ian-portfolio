@@ -1,84 +1,265 @@
-/* Shared Figma colors and spacing. Edit these first to restyle every page. */
-:root{--background:#171c1b;--surface:#222b27;--green:#acc5a5;--text:#f0ede5;--muted:#b5beb7;--border:#4d6052;--small:12px;--medium:24px;--large:48px;--section:64px}
-*{box-sizing:border-box}body{margin:0;background:var(--background);color:var(--text);font:18px/1.56 Inter,Arial,sans-serif}a{color:var(--green);text-underline-offset:5px}a:hover{text-decoration-thickness:2px}a:focus-visible{outline:3px solid var(--green);outline-offset:5px}.wrap{width:min(1248px,calc(100% - 96px));margin:auto}header.wrap{display:flex;align-items:center;gap:36px;padding-top:28px;padding-bottom:28px}.brand{font-size:24px;font-weight:600;text-decoration:none;flex:1}nav{display:flex;gap:36px;align-items:center}nav a{font-size:14px;color:var(--muted);text-decoration:none;padding:7px 0}nav [aria-current=page]{color:var(--green);border-bottom:1px solid var(--green)}section{padding:var(--section) 0}.surface,footer{background:var(--surface)}h1,h2{font-family:'Playfair Display',Georgia,serif;font-weight:400;margin:0 0 24px}h1{font-size:64px;line-height:1.125}h2{font-size:38px;line-height:1.21}h3{font-size:24px;font-weight:600;line-height:1.333;margin:0 0 12px}p{color:var(--muted);margin:0 0 24px}p:last-child{margin-bottom:0}ul{color:var(--muted);margin:0;padding-left:22px}figure{margin:0;min-width:0}figcaption,.small{font-size:14px;line-height:22px;color:var(--muted)}figcaption{margin-top:12px}.eyebrow,.skills{font-size:14px;color:var(--green)}.eyebrow{font-weight:500;line-height:20px}.intro{max-width:850px}.hero{display:grid;grid-template-columns:1.47fr 1fr;gap:72px;padding-top:8px;padding-bottom:16px}.hero .intro{max-width:640px}.portrait{width:100%;aspect-ratio:476/380;object-fit:cover;display:block}.columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px;align-items:start}.columns.three{grid-template-columns:repeat(3,minmax(0,1fr))}.columns+p,.columns+.columns{margin-top:24px}.also{margin-top:24px}.button{display:inline-block;background:var(--green);color:#19251d;padding:13px 20px;font-size:14px;border-radius:3px;text-decoration:none;line-height:22px}.button:hover{background:#bed4b7}.actions{display:flex;flex-direction:column;align-items:flex-start;gap:20px}.text-link{display:inline-block;font-size:14px;margin-top:8px}.preview{display:block;width:100%;aspect-ratio:600/336;object-fit:contain}.placeholder{padding:48px 24px;background:var(--background)}footer{padding:32px 0}.footer-title{font-size:24px;color:var(--text);font-weight:600}.footer-links{display:flex;justify-content:space-between;flex-wrap:wrap;gap:24px;margin:24px 0}.footer-links a{font-size:14px;text-decoration:none}.notice{padding:20px;border-left:3px solid var(--green);background:var(--surface)}.skip{position:absolute;left:12px;top:-80px;background:var(--green);color:#171c1b;padding:12px;z-index:100}.skip:focus{top:12px}.diagram{position:relative;width:100%;aspect-ratio:600/290;overflow:hidden;container-type:inline-size}.diagram-canvas{position:absolute;width:600px;height:290px;transform-origin:top left;transform:scale(var(--diagram-scale,1))}.diagram-canvas img{position:absolute;display:block;max-width:none}.diagram-canvas span{position:absolute;top:268px;left:0;width:600px;text-align:center;color:#e4ebe3;font:12px/16px Inter,Arial,sans-serif}
-@media(min-width:1440px){.wrap{width:calc(100% - 192px);max-width:1248px}}
-@media(max-width:900px){.hero{gap:32px;grid-template-columns:1.2fr 1fr}h1{font-size:48px}.columns{gap:28px}.columns.three{gap:24px}h3{font-size:21px}}
-@media(max-width:650px){:root{--section:40px}.wrap{width:calc(100% - 40px)}header.wrap{gap:20px;align-items:flex-start;flex-wrap:wrap;padding:22px 0}.brand{font-size:22px}nav{gap:20px}nav a{font-size:13px}.hero,.columns,.columns.three{grid-template-columns:1fr;gap:32px}.hero{padding:0}h1{font-size:44px}h2{font-size:32px}body{font-size:16px}.hero figure{max-width:476px}.footer-links{display:grid;grid-template-columns:1fr 1fr;gap:16px}.footer-title{font-size:20px}.placeholder{padding:32px 24px}}
-
-.wrap > div + .columns, .wrap > .columns + div {margin-top:24px}
-
-/* Contact icons share the same appearance on every page. */
-.contact-heading {font:600 18px/1.4 Inter,Arial,sans-serif;margin:0 0 16px}
-.contact-links,.project-links {display:flex;flex-wrap:wrap;gap:12px}
-.contact-links {margin:24px 0}
-.icon-link {display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:10px 16px;border:1px solid var(--border);border-radius:3px;text-decoration:none;font-size:14px}
-.icon-link:hover {background:var(--green);color:var(--background)}
-.icon {width:20px;height:20px;flex-shrink:0}
-/* Grid places cards in rows; each card is a small self-contained project. */
-.project-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-.project-card {border:1px solid var(--border);background:var(--surface);display:flex;flex-direction:column;min-width:0}
-.project-image img {display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:contain;background:#e4e9df}
-.project-card-body {padding:24px;display:flex;flex-direction:column;flex:1}
-.project-card h3 {font-size:22px}
-.project-card .skills {margin-bottom:24px}
-.project-links {margin-top:auto}
-.project-links .icon-link {padding:8px 10px;font-size:13px;gap:8px}
-@media(max-width:1000px) {.project-grid {grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:650px) {.project-grid {grid-template-columns:1fr}.project-card-body {padding:20px}.contact-links {gap:10px}}
-
-/* Option 1: quiet motion, using the same colors and layout. */
-.reveal {transition:opacity 600ms ease-out, transform 600ms ease-out}
-.reveal.is-waiting {opacity:0;transform:translateY(16px)}
-.project-card {transition:opacity 600ms ease-out, transform 250ms ease-out, border-color 250ms ease-out}
-.project-card:focus-within {border-color:var(--green)}
-.button,.icon-link {transition:transform 200ms ease-out, background-color 200ms ease-out, color 200ms ease-out}
-@media (hover:hover) and (pointer:fine) {
-  .project-card:not(.is-waiting):hover {transform:translateY(-4px);border-color:var(--green)}
-  .button:hover,.icon-link:hover {transform:translateY(-2px)}
-}
-/* Respect visitors who have asked their device to reduce motion. */
-@media (prefers-reduced-motion:reduce) {
-  .reveal,.project-card,.button,.icon-link {transition:none !important;transform:none !important}
-  .reveal.is-waiting {opacity:1}
+/* Basic page layout */
+* {
+  box-sizing: border-box;
 }
 
-/* A few extra CSS animations: an entrance, an underline, and image zoom. */
-nav a {position:relative}
-nav [aria-current=page] {border-bottom-color:transparent}
-nav a::after {content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--green);transform:scaleX(0);transform-origin:left;transition:transform 250ms ease-out}
-nav a:hover::after,nav a:focus-visible::after,nav [aria-current=page]::after {transform:scaleX(1)}
-.project-image {overflow:hidden}
-.project-image img {transition:transform 450ms ease-out}
-@media (hover:hover) and (pointer:fine) {
-  .project-card:hover .project-image img {transform:scale(1.035)}
-}
-@keyframes title-arrives {
-  from {opacity:0;transform:translateY(12px)}
-  to {opacity:1;transform:translateY(0)}
-}
-@media (prefers-reduced-motion:no-preference) {
-  main h1 {animation:title-arrives 700ms ease-out}
-}
-@media (prefers-reduced-motion:reduce) {
-  nav a::after,.project-image img {transition:none !important}
-  .project-card:hover .project-image img {transform:none}
+body {
+  margin: 0;
+  background: #171e1b;
+  color: #d4ddd5;
+  font-family: Inter, Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.55;
 }
 
-/* Opening scene: one soft passing light, then rest. */
-.opening-scene {position:relative;isolation:isolate}
-.intro-art {position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
-.intro-light {position:absolute;inset:-60% -30%;background:linear-gradient(110deg,transparent 35%,#acc5a529 49%,transparent 63%);opacity:0}
-@keyframes light-passes {
- 0% {transform:translateX(-65%);opacity:0}
- 25% {opacity:1}
- 75% {opacity:1}
- 100% {transform:translateX(65%);opacity:0}
-}
-@media (prefers-reduced-motion:no-preference) {
- .intro-light {animation:light-passes 3800ms ease-in-out both}
+.wrap {
+  width: 90%;
+  max-width: 1100px;
+  margin: 0 auto;
 }
 
-/* Case studies and galleries share the portfolio's original palette. */
-.case-kicker{margin-top:28px}.measure{max-width:850px}.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin:28px 0}.gallery.three{grid-template-columns:repeat(3,minmax(0,1fr))}.gallery img{display:block;width:100%;height:320px;object-fit:contain;background:#111715;border:1px solid var(--border)}.gallery a{display:block}.gallery a:hover{outline:1px solid var(--green)}.columns>figure img{display:block;width:100%;max-height:440px;object-fit:contain}.case-video{display:block;width:100%;max-height:640px;background:#111;margin:24px 0 12px}.compact-video{max-width:900px}.journal-empty{border:1px dashed var(--border);padding:32px;max-width:850px}.process-list{padding-left:28px;max-width:850px}.process-list li{padding:0 0 16px 8px}.process-list strong{color:var(--text)}.process-list p{margin-top:8px}.table-scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:16px}th,td{text-align:left;padding:16px;border-bottom:1px solid var(--border)}th{color:var(--green)}td{color:var(--muted)}.detail-plate{max-width:820px;margin:40px auto 0}.detail-plate img{width:100%;display:block}.notice strong{color:var(--text)}
-@media(max-width:900px){.gallery.three{grid-template-columns:repeat(2,minmax(0,1fr))}.gallery img{height:260px}}
-@media(max-width:650px){.gallery,.gallery.three{grid-template-columns:1fr}.gallery img{height:auto;max-height:460px}.journal-empty{padding:24px}th,td{padding:12px}.case-kicker{margin-top:24px}}
+section {
+  padding: 42px 0;
+}
+
+.surface, footer {
+  background: #222e27;
+}
+
+h1, h2 {
+  margin: 0 0 18px;
+  color: #faf6eb;
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: normal;
+  line-height: 1.15;
+}
+
+h1 { font-size: 58px; }
+h2 { font-size: 35px; }
+
+h3, caption {
+  text-align: left;
+  font-size: 21px;
+  font-weight: 600;
+  margin: 0 0 8px;
+}
+
+p {
+  margin: 0 0 16px;
+}
+
+.intro {
+  max-width: 760px;
+  font-size: 20px;
+  color: #faf6eb;
+}
+
+.eyebrow, .skills {
+  font-size: 15px;
+  color: #bad9ae;
+}
+
+.eyebrow { font-weight: 600; }
+.archive { font-size: 15px; }
+.case-kicker, .archive { margin-top: 24px; }
+.measure { max-width: 800px; }
+
+a {
+  color: #bfdea9;
+  text-underline-offset: 4px;
+}
+
+a:hover { color: white; }
+
+a:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}
+
+.skip {
+  background: #171e1b;
+  position: absolute;
+  top: -80px;
+  left: 10px;
+  padding: 10px;
+}
+
+.skip:focus { top: 10px; }
+
+/* Navigation and links */
+header, nav, .actions, .contact-links, .project-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+header {
+  justify-content: space-between;
+  border-bottom: 1px solid #43574a;
+  padding: 20px 0;
+}
+
+.brand {
+  font-size: 24px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+nav a {
+  font-size: 15px;
+  color: #e2e9dd;
+  text-decoration: none;
+}
+
+nav a:hover, nav a[aria-current="page"] {
+  color: #bfdea9;
+  text-decoration: underline;
+}
+
+.button, .icon-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 17px;
+  background: #b3d0a7;
+  color: #18241b;
+  border-radius: 4px;
+  text-decoration: none;
+}
+
+.button:hover, .icon-link:hover {
+  background: #e1ebd8;
+  color: #18241b;
+}
+
+.button:focus-visible, .icon-link:focus-visible { outline-color: #e1ebd8; }
+.actions { margin-top: 22px; }
+.contact-links, .project-links { gap: 12px; }
+.icon-link, .text-link { font-size: 15px; }
+.icon-link { padding: 10px 12px; }
+footer { padding: 30px 0; }
+footer .small { margin: 20px 0 0; }
+
+/* The same row works for two or three sections side by side. */
+.columns, .gallery {
+  display: flex;
+  gap: 36px;
+}
+
+.columns > *, .gallery > * {
+  flex: 1;
+  min-width: 0;
+}
+
+.hero, .middle {
+  align-items: center;
+}
+
+figure { margin: 0; }
+
+figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.portrait {
+  border: 6px solid #f0ede2;
+}
+
+.preview {
+  max-height: 340px;
+  object-fit: contain;
+}
+
+figcaption, .small {
+  font-size: 14px;
+  margin-top: 8px;
+  color: #bac8bb;
+}
+
+/* Projects */
+.projects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 2.75%;
+}
+
+.project-card {
+  width: 31.5%;
+  margin: 16px 0;
+  display: flex;
+  flex-direction: column;
+  border-bottom: 1px solid #485e4e;
+  padding-bottom: 22px;
+}
+
+.project-card > img {
+  width: 100%;
+  height: 200px;
+  object-fit: contain;
+  background: #e4eade;
+  margin-bottom: 15px;
+}
+
+.project-links { margin-top: auto; }
+.gallery { margin: 24px 0; }
+.gallery img { max-height: 340px; object-fit: contain; }
+.detail-plate, .compact-video { max-width: 850px; }
+
+.case-video {
+  display: block;
+  width: 100%;
+  max-height: 580px;
+  margin: 22px 0 8px;
+  background: #111;
+}
+
+.notice, .journal-empty {
+  border-left: 3px solid #aac59e;
+  padding-left: 18px;
+}
+
+/* Tables */
+.table-scroll { overflow: auto; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+th, td {
+  border-bottom: 1px solid #68776c;
+  padding: 9px 8px;
+  text-align: left;
+  vertical-align: top;
+}
+
+@media (max-width: 900px) {
+  h1 { font-size: 46px; }
+  h2 { font-size: 31px; }
+  .columns, .gallery { gap: 24px; }
+  .project-card { width: 48%; }
+}
+
+/* Stack the same sections on smaller screens. */
+@media (max-width: 720px) {
+  body { font-size: 16px; }
+  header { padding: 14px 0; gap: 8px; }
+  .brand { font-size: 21px; }
+  nav { gap: 14px; }
+  nav a { font-size: 14px; }
+  section { padding: 28px 0; }
+  h1 { font-size: 40px; }
+  h2 { font-size: 29px; }
+  h3 { font-size: 19px; }
+  .intro { font-size: 18px; }
+  .columns, .gallery { flex-direction: column; }
+  .actions { gap: 14px; font-size: 15px; }
+  .hero figure { width: 100%; max-width: 470px; }
+  .project-card { width: 100%; }
+  .project-card > img { height: auto; max-height: 300px; }
+  .icon-link { padding: 10px; }
+}
