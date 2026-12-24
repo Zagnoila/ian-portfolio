@@ -26,7 +26,7 @@ To update a photo on the case study, change both the image source (`src`) and it
 
 ## Credits
 
-Creative direction and portfolio content: Ian Rosenthal. Implementation developed with Codex assistance. The design’s SDS button styling is adapted to semantic HTML links because this project uses no React component library. Fonts: Inter and Playfair Display, distributed under the SIL Open Font License. Portrait and original project content retain their owners’ rights. No general reuse license is granted by publishing this repository.
+Creative direction and portfolio content: Ian Rosenthal. The design’s SDS button styling is adapted to semantic HTML links because this project uses no React component library. Fonts: Inter and Playfair Display, distributed under the SIL Open Font License. Portrait and original project content retain their owners’ rights. No general reuse license is granted by publishing this repository.
 
 ## Contact icons and course-project grid
 Every footer includes Email, Résumé, GitHub and LinkedIn links. External links request a new tab; mailto opens the visitor’s configured email handler. No email is sent automatically.
