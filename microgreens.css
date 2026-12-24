@@ -69,7 +69,7 @@ li { margin-bottom: 7px; }
   padding-top: 26px;
 }
 
-/* Planting dates and the grow journal */
+/* Planting dates and the microgreens journal */
 .schedule {
   padding: 20px;
   background: #233229;
@@ -86,9 +86,9 @@ blockquote {
   color: #bad9ae;
 }
 
-cite {
-  display: block;
-  margin-top: 10px;
+blockquote span { display: inline-block; }
+
+blockquote cite {
   font: 15px Inter, Arial, sans-serif;
 }
 
